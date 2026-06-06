@@ -142,6 +142,17 @@ end
     @test rt == (rt |> columntable |> rowtable)
     @test nt == (nt |> rowtable |> columntable)
 
+    # columnnames on a rowtable agrees with its schema (issue #264)
+    let rtbl = Tables.rowtable([(a=1, b=2), (a=3, b=4)])
+        @test Tables.columnnames(rtbl) == (:a, :b)
+        @test Tables.columnnames(rtbl) == Tables.schema(rtbl).names
+        @test Tables.columnnames([(a=1, b=2)]) == (:a, :b)
+        # type-driven, so it works on an empty rowtable too
+        @test Tables.columnnames(NamedTuple{(:a, :b), Tuple{Int, Int}}[]) == (:a, :b)
+        # heterogeneous eltype is not a schema-bearing rowtable: generic fallback applies
+        @test Tables.columnnames(NamedTuple[(a=1,)]) == ()
+    end
+
     @test Tables.buildcolumns(nothing, rt) == nt
     @test Tables.columntable(nothing, nt) == nt
 

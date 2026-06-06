@@ -4,6 +4,7 @@ const RowTable{T} = AbstractVector{T} where {T <: NamedTuple}
 # interface implementation
 isrowtable(::Type{<:RowTable}) = true
 schema(x::AbstractVector{NamedTuple{names, types}}) where {names, types} = Schema(names, types)
+columnnames(x::AbstractVector{NamedTuple{names, types}}) where {names, types} = names
 materializer(x::RowTable) = rowtable
 
 # struct to transform `Row`s into NamedTuples
