@@ -4,7 +4,14 @@
 
 # Turn any AbstractColumns into an AbstractRow iterator
 
-# get the number of rows in the incoming table
+"""
+    Tables.rowcount(cols) => Int
+
+Return the number of rows in `cols`, an `AbstractColumns`-compatible object.
+
+This is the length of the first column, or `0` when `cols` has no columns. It is
+used by the row/column fallbacks and as the default implementation of `DataAPI.nrow`.
+"""
 function rowcount(cols)
     names = columnnames(cols)
     isempty(names) && return 0
